@@ -443,6 +443,10 @@ flashable installer.
 
 ## 8. Clone and bootstrap the Kali NetHunter installer
 
+When using `setup-a51.sh`, cloning and bootstrap are performed automatically.
+The script answers `n` to both optional bootstrap questions: full kernel
+history and SSH authentication. If setting up manually, use these steps:
+
 Clone the official installer repository:
 
 ``` bash

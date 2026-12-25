@@ -53,7 +53,7 @@ if [[ "$SKIP_PACKAGES" == false ]]; then
   sudo apt install -y \
     build-essential bc bison flex git make python3 python3-pip python-is-python3 \
     perl libssl-dev libelf-dev libncurses-dev openssl device-tree-compiler cpio \
-    rsync unzip zip zlib1g-dev liblz4-tool lz4 zstd wget curl ca-certificates
+    rsync unzip zip zlib1g-dev lz4 zstd wget curl ca-certificates
 fi
 
 mkdir -p "$WORKDIR"
@@ -84,6 +84,19 @@ if [[ "$SKIP_CLONES" == false ]]; then
   clone_repo "$INSTALLER_URL" "$WORKDIR/kali-nethunter-installer"
 fi
 
+INSTALLER_DIR="$WORKDIR/kali-nethunter-installer"
+if [[ -x "$INSTALLER_DIR/bootstrap.sh" ]]; then
+  if [[ -d "$INSTALLER_DIR/kernels" ]]; then
+    echo "[4/5] NetHunter kernels directory already exists; skipping bootstrap."
+  else
+    echo "[4/5] Bootstrapping NetHunter installer."
+    echo "      Default answers: no full kernel history, no SSH authentication."
+    (cd "$INSTALLER_DIR" && printf 'n\nn\n' | ./bootstrap.sh)
+  fi
+else
+  echo "[4/5] NetHunter bootstrap skipped; installer or bootstrap.sh is missing."
+fi
+
 if [[ -n "$TOOLCHAIN" ]]; then
   if [[ ! -x "$TOOLCHAIN/clang" || ! -x "$TOOLCHAIN/ld.lld" ]]; then
     echo "Toolchain not found or incomplete: $TOOLCHAIN" >&2
@@ -101,7 +114,7 @@ export OUT="$WORKDIR/out-baseline"
 EOF
 
 if [[ "$BUILD_BASELINE" == true ]]; then
-  echo "[4/4] Building the baseline kernel..."
+  echo "[5/5] Building the baseline kernel..."
   source "$WORKDIR/setup-a51-env.sh"
 
   if [[ ! -x "$TOOLCHAIN/clang" || ! -x "$TOOLCHAIN/ld.lld" ]]; then
@@ -123,7 +136,7 @@ if [[ "$BUILD_BASELINE" == true ]]; then
     CLANG_TRIPLE=aarch64-linux-gnu- \
     Image dtbs modules
 else
-  echo "[4/4] Setup complete. Baseline build was not requested."
+  echo "[5/5] Setup complete. Baseline build was not requested."
 fi
 
 cat <<EOF
@@ -142,7 +155,6 @@ $(git -C "$WORKDIR/device-universal9611-common" rev-parse HEAD)
 
 Next steps:
   1. Source the environment file.
-  2. Bootstrap the installer with: cd "$WORKDIR/kali-nethunter-installer" && ./bootstrap.sh
-  3. Follow README.md sections 9-14 before flashing.
-  4. Do not flash until stock boot and DTBO backups exist and the package has been boot-tested.
+  2. Follow README.md sections 9-14 before flashing.
+  3. Do not flash until stock boot and DTBO backups exist and the package has been boot-tested.
 EOF
