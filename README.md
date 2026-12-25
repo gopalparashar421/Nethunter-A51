@@ -516,7 +516,7 @@ top-level device entries:
 - a51:
     model: Samsung Galaxy A51 (SM-A515F)
     kernels:
-      - id: a51-pixelos
+      - id: a51
         description: Samsung Galaxy A51 PixelOS Android 16
         kernelstring: A51 baseline kernel
         arch: arm64
@@ -534,7 +534,7 @@ top-level device entries:
 
 Notes:
 
--   `a51-pixelos` is the installer kernel ID. Use this exact ID in the
+-   `a51` is the installer kernel ID. Use this exact ID in the
     build command below.
 -   The phone reported its boot partition as `/dev/block/by-name/boot`.
 -   The device is treated as non-A/B (`slot_device: 0`) based on the
@@ -555,16 +555,16 @@ Create the Android 16 kernel directory and copy the raw kernel image:
 ``` bash
 cd ~/android/nethunter-a51/kali-nethunter-installer
 
-mkdir -p kernels/sixteen/a51-pixelos
+mkdir -p kernels/sixteen/a51
 
 cp ~/android/nethunter-a51/out-baseline/arch/arm64/boot/Image \
-  kernels/sixteen/a51-pixelos/Image
+  kernels/sixteen/a51/Image
 ```
 
 Verify:
 
 ``` bash
-ls -lh kernels/sixteen/a51-pixelos/Image
+ls -lh kernels/sixteen/a51/Image
 ```
 
 The NetHunter installer repository's kernel README documents the
@@ -605,13 +605,13 @@ From the installer repository:
 cd ~/android/nethunter-a51/kali-nethunter-installer
 
 python3 build.py \
-  --kernel a51-pixelos \
+  --kernel a51 \
   --sixteen \
   --rootfs full \
   --force
 ```
 
-This requests: - The registered `a51-pixelos` kernel. - Android 16
+This requests: - The registered `a51` kernel. - Android 16
 installer target. - Full Kali NetHunter root filesystem. - The kernel
 installer/boot-patcher (the default unless `--no-installer` is
 specified).
@@ -623,15 +623,8 @@ make an untested image safe.
 Wait for the build to finish and check its final output for errors. Do
 not treat a partially generated ZIP as a successful build.
 
-Find generated ZIP files:
-
-``` bash
-find . -maxdepth 4 -type f -name '*.zip' -printf '%p  %k KB\n'
-```
-
 The exact output filename/location should be taken from the build's
-output and verified on the machine. Do not assume a ZIP exists merely
-because the command was started.
+output and verified on the machine.
 
 ## 12. Back up the phone before flashing
 
