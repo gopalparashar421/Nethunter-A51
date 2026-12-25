@@ -33,7 +33,7 @@ variant.
 Unlocking removes the bootloader lock and may erase all data on the phone.
 Back up personal data first.
 
-Use this XDA or official bootloader-unlock guide: `[BOOTLOADER_UNLOCK_XDA_URL]`
+Use this XDA or official bootloader-unlock [guide](https://xdaforums.com/t/how-to-unlock-bootloader-galaxy-a51.4212359/)
 
 Typical preparation steps:
 
@@ -48,11 +48,11 @@ Typical preparation steps:
 
 Download files only for **SM-A515F** and keep stock firmware available for recovery:
 
-- Stock or recent firmware: `[A51_STOCK_FIRMWARE_URL]`
-- Official TWRP recovery: `[TWRP_A51_URL]`
-- PixelOS Android 16 ROM: `[PIXEL_OS_A51_URL]`
-- Odin: `[ODIN_URL]`
-- Magisk APK: `[MAGISK_URL]`
+- Stock or recent firmware: [URL](https://samfw.com/firmware/SM-A515F)
+- Official TWRP recovery: [URL](https://twrp.me/samsung/samsunggalaxya51.html)
+- PixelOS Android 16 ROM: [URL](https://xdaforums.com/t/pixelos-android-16-2-unofficial-samsung-galaxy-a51-gms-custom-rom.4799447/)
+- Odin: [URL](https://samfw.com/firmware/SM-A515F)
+- Magisk APK: [URL](https://github.com/topjohnwu/Magisk/releases/tag/v31.1)
 
 ### Enter Download mode
 
@@ -71,7 +71,7 @@ For stock or TWRP recovery:
 
 ### 1) Install official TWRP recovery
 
-Download the SM-A515F TWRP recovery package from: `[TWRP_A51_URL]`
+Download the SM-A515F TWRP recovery package from: [URL](https://twrp.me/samsung/samsunggalaxya51.html)
 
 Verify that the recovery build is for **SM-A515F**, then follow the file's
 official Odin or recovery installation instructions. Do not use TWRP for
@@ -79,7 +79,7 @@ another Samsung model or variant.
 
 ### 2) Download and flash PixelOS Android 16
 
-Download the SM-A515F-compatible PixelOS ROM from: `[PIXEL_OS_A51_URL]`
+Download the SM-A515F-compatible PixelOS ROM from: [URL](https://xdaforums.com/t/pixelos-android-16-2-unofficial-samsung-galaxy-a51-gms-custom-rom.4799447/)
 
 1. Copy the ROM ZIP to the phone or a FAT32 USB storage device.
 2. Boot into TWRP recovery.
@@ -90,7 +90,7 @@ Download the SM-A515F-compatible PixelOS ROM from: `[PIXEL_OS_A51_URL]`
 
 ### 3) Patch `boot.img` with Magisk and flash it with Odin
 
-Download Magisk from: `[MAGISK_URL]`
+Download Magisk from: [URL](https://github.com/topjohnwu/Magisk/releases/tag/v31.1)
 
 1. Extract `boot.img` from the exact PixelOS ROM package used for the phone.
 2. Copy `boot.img` to the phone and install/open Magisk.
