@@ -267,7 +267,8 @@ sudo apt install -y \
   zstd \
   wget \
   curl \
-  ca-certificates
+  ca-certificates \
+  tar
 ```
 
 These packages provide the compiler, GNU build tools, Python environment,
@@ -275,15 +276,17 @@ compression tools, ELF/OpenSSL headers, device-tree compiler, and common
 archive utilities needed by the kernel and NetHunter installer workflows.
 
 An easy setup script is included in this repository as `setup-a51.sh`. Run it
-from WSL Ubuntu to install dependencies, clone the sources, and optionally
-build the baseline kernel:
+from WSL Ubuntu to install dependencies, clone the sources, and bootstrap the
+NetHunter installer:
 
 ``` bash
 chmod +x ./setup-a51.sh
 ./setup-a51.sh
 ```
 
-Use `./setup-a51.sh --help` for available options. The script does not flash
+Use `./setup-a51.sh --help` for available options. Add `--build` to build the
+baseline kernel. If the matching compiler is not present, the script downloads
+and verifies the pinned AOSP Clang prebuilt described below. It does not flash
 anything or create the NetHunter ZIP.
 
 The running PixelOS kernel identified this compiler:
@@ -295,16 +298,38 @@ LLVM revision 5e96669f06077099aa41290cdb4c5e6fa0f59349
 LLD 21.0.0
 ```
 
-The matching prebuilt was placed at:
+The matching prebuilt belongs at:
 
 ``` text
 ~/android/toolchains/android-clang/clang-r563880c/bin
 ```
 
 The toolchain was verified against the compiler identity reported by the
-running phone. On a second machine, obtain the same AOSP Clang
-prebuilt/revision and verify it before compiling. Do not silently
-substitute the host Clang or a different Android Clang revision.
+running phone. The exact prebuilt is published in the official AOSP
+`android-17.0.0_r1` tag. The setup script downloads it automatically when
+`--build` is used and the default toolchain directory is missing.
+
+To install it manually in WSL Ubuntu:
+
+``` bash
+TOOLCHAIN_ROOT="$HOME/android/toolchains/android-clang/clang-r563880c"
+mkdir -p "$TOOLCHAIN_ROOT"
+curl --fail --location --retry 5 \
+  "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/tags/android-17.0.0_r1/clang-r563880c.tar.gz" \
+  | tar -xz -C "$TOOLCHAIN_ROOT"
+```
+
+Then verify the extracted compiler before building:
+
+``` bash
+export TOOLCHAIN="$TOOLCHAIN_ROOT/bin"
+"$TOOLCHAIN/clang" --version
+"$TOOLCHAIN/ld.lld" --version
+```
+
+The Clang version output must identify `r563880c`. Do not silently substitute
+the host Clang or a different Android Clang revision. The pinned archive is
+large; make sure WSL has enough free disk space before downloading it.
 
 Set the toolchain path:
 
